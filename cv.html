@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currículo · Fabian Henrick · Desenvolvedor Full-Stack</title>
+  <meta name="description" content="Currículo de Fabian Henrick, Desenvolvedor Full-Stack (Node.js, TypeScript, React, Next.js, SQL Server) em São Paulo.">
+  <link rel="canonical" href="https://fabianhenrick.github.io/cv.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --accent: #0f766e; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f4f6; color: var(--ink); font: 10.5pt/1.5 "Segoe UI", Calibri, Arial, sans-serif; }
+    .bar { max-width: 210mm; margin: 20px auto 0; display: flex; gap: 10px; justify-content: space-between; padding: 0 4px; font-size: 14px; }
+    .bar a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .bar .dl { background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; }
+    .page { max-width: 210mm; margin: 12px auto 40px; background: #fff; padding: 16mm 16mm 14mm; box-shadow: 0 2px 16px rgba(0,0,0,.08); }
+    h1 { font-size: 22pt; margin: 0; letter-spacing: -.01em; }
+    .role { font-size: 12.5pt; color: var(--accent); font-weight: 600; margin: 2px 0 6px; }
+    .contact { color: var(--muted); font-size: 9.5pt; margin: 0; }
+    .contact a { color: var(--muted); }
+    h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3px; margin: 14px 0 7px; }
+    p { margin: 0 0 6px; }
+    ul { margin: 3px 0 0; padding-left: 16px; }
+    li { margin-bottom: 2.5px; }
+    .job { margin-bottom: 9px; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job-head b { font-size: 10.8pt; }
+    .job-head span { color: var(--muted); font-size: 9.5pt; white-space: nowrap; }
+    .org { color: var(--muted); font-size: 9.8pt; margin-bottom: 2px; }
+    .skills p { margin: 0 0 3px; }
+    .skills b { display: inline-block; min-width: 108px; }
+    .sub { font-weight: 600; font-size: 9.8pt; margin: 6px 0 1px; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar { display: none; }
+      .page { margin: 0; box-shadow: none; max-width: none; padding: 13mm 14mm 11mm; }
+      a { text-decoration: none; color: inherit; }
+      li, .job-head, .org { break-inside: avoid; }
+      h2 { break-after: avoid; }
+      .job:not(:first-of-type) { break-inside: avoid; }
+    }
+    @media (max-width: 640px) { .page { padding: 22px 18px; margin: 10px 8px 30px; } .skills b { display: block; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="./">← Voltar ao portfólio</a>
+    <a class="dl" href="assets/Fabian-Henrick-CV.pdf" download>Baixar PDF</a>
+  </div>
+  <main class="page">
+    <header>
+      <h1>Fabian Henrick</h1>
+      <div class="role">Desenvolvedor Full-Stack · TypeScript · React · Next.js · Node.js · SQL · IA generativa</div>
+      <p class="contact">São Paulo, SP · <a href="mailto:fabianhenrick@gmail.com">fabianhenrick@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/fabian-henrick-55804b134/">linkedin.com/in/fabian-henrick-55804b134</a> ·
+        <a href="https://github.com/FabianHenrick">github.com/FabianHenrick</a> ·
+        <a href="https://fabianhenrick.github.io/">fabianhenrick.github.io</a>
+      </p>
+    </header>
+
+    <h2>Resumo</h2>
+    <p>Desenvolvedor full-stack, formado em Análise e Desenvolvimento de Sistemas. Desenvolvo e mantenho em produção, desde janeiro de 2026, os sistemas internos de uma rede de varejo com dezenas de lojas: portal de operações de TI, gestão de resultados com IA generativa, service desk com WhatsApp (coautoria) e app desktop de provisionamento. Trabalho do modelo de dados ao deploy com TypeScript, React, Next.js, Node.js, Prisma, SQL Server e PostgreSQL, integrando Active Directory, Microsoft 365, data warehouse e APIs externas. Uso IA no desenvolvimento (Claude Code, MCP) e dentro dos produtos (Claude API e modelos locais via Ollama).</p>
+
+    <h2>Competências técnicas</h2>
+    <div class="skills">
+      <p><b>Linguagens</b> TypeScript, JavaScript, SQL, PowerShell, Bash, HTML, CSS</p>
+      <p><b>Front-end</b> React 19, Next.js 15/16 (App Router, Server Components), Vite, Tailwind CSS, shadcn/ui, Recharts, TipTap</p>
+      <p><b>Back-end</b> Node.js, Fastify, Express, REST, WebSocket, SSE, Zod, JWT</p>
+      <p><b>Dados</b> Prisma, SQL Server, PostgreSQL, MySQL/MariaDB, Amazon Redshift, Supabase, Firebase</p>
+      <p><b>Integrações</b> Active Directory/LDAP (SSO), Microsoft Graph, WhatsApp Business Cloud API, SNMP, SMTP/IMAP, S3, Mercado Pago, Correios</p>
+      <p><b>IA</b> Claude API, Llama 3.1 via Ollama, saída estruturada validada com Zod, Claude Code, MCP</p>
+      <p><b>Infra e qualidade</b> Windows Server, Linux, PM2, Nginx, Git, Vercel, Playwright, ESLint, RBAC, trilha de auditoria</p>
+    </div>
+
+    <h2>Experiência</h2>
+    <div class="job">
+      <div class="job-head"><b>Auxiliar de Informática II · Suporte de TI e Desenvolvimento de Software</b><span>jul 2026 – atual</span></div>
+      <div class="org">Rede de varejo · São Paulo, SP</div>
+      <ul>
+        <li><b>Portal de Operações de TI</b> (autor único): monitoramento de links, firewalls, switches, Wi-Fi e câmeras (ping, TCP, HTTP e SNMP) com painéis de TV e chamado automático; inventário por agente; celulares via MDM; licenças M365 e Adobe; admissão Gestor → RH → TI em tempo real; termos com assinatura digital; compras com aprovação; wiki e permissões por papel. React, Node.js/Express, SQL Server.</li>
+        <li>Diagnostiquei a lentidão do portal medindo antes de otimizar: code splitting do bundle de ~1,8 MB, cache de permissões e timeouts em chamadas ao AD.</li>
+        <li><b>Gestão de Resultados (Fato · Causa · Ação)</b> (autor único): planos 5W2H, KPIs do data warehouse com respostas em torno de 1 s, login via AD/LDAPS, autorização por hierarquia, apresentação gerada automaticamente e módulo de IA com provedor configurável e revisão humana. Next.js 16, Prisma, SQL Server.</li>
+        <li><b>Service Desk</b> (coautor): atendimento via WhatsApp Business Cloud API com SLA ao vivo, login único entre sistemas, chamados automáticos pelo monitoramento e correção de contexto multi-tenant no WebSocket. Fastify, Next.js, Prisma.</li>
+        <li><b>Assistente de Provisionamento</b>: app Electron + PowerShell que prepara estações por setor com retomada após reinício e configuração central.</li>
+        <li>Helpdesk para lojas e sede, PDVs e self-checkouts em Linux e Windows, montagem e manutenção de máquinas.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><b>Auxiliar de Informática I · Suporte de TI</b><span>mai 2025 – jun 2026</span></div>
+      <div class="org">Rede de varejo · São Paulo, SP</div>
+      <ul><li>Helpdesk N1/N2 para lojas e sede, PDVs e self-checkouts, contas de usuário e rede. Em janeiro de 2026 comecei a desenvolver os sistemas internos.</li></ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><b>Operador de Loja</b><span>abr 2024 – mai 2025</span></div>
+      <div class="org">Rede de varejo · São Paulo, SP</div>
+      <ul><li>Atendimento, operação de caixa e treinamento de novos operadores; apoio em pequenas manutenções de computadores.</li></ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><b>Assistente e Suporte Técnico</b><span>jun 2018 – abr 2024</span></div>
+      <div class="org">Comércio varejista · São Paulo, SP</div>
+      <ul><li>Manutenção de hardware e software, rede local e instalação de sistemas operacionais; atendimento presencial e online e controle de estoque.</li></ul>
+    </div>
+
+    <h2>Projetos independentes</h2>
+    <div class="job">
+      <div class="job-head"><b>Sussurradores · site e e-commerce de e-sports (freelance, pré-lançamento)</b><span>2025 – 2026</span></div>
+      <ul><li>Next.js 15, Prisma, Supabase, Mercado Pago (PIX e cartão, webhooks), frete dos Correios, Resend e testes de ponta a ponta com Playwright.</li></ul>
+    </div>
+
+    <h2>Formação</h2>
+    <p><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b>, Universidade Cruzeiro do Sul (concluído)</p>
+    <p><b>Cursos:</b> Web com React e Node (Rocketseat); Azure AZ-303 e Node.js com Express (Udemy, em andamento); Redes de Computadores (Curso em Vídeo)</p>
+    <p><b>Idiomas:</b> português nativo, inglês intermediário</p>
+  </main>
+</body>
+</html>

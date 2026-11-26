@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal FCA, gestão de resultados das lojas · Fabian Henrick</title>
+  <meta name="description" content="Como levei a reunião mensal de resultados de uma rede de lojas da planilha para um sistema com fato, causa e ação, indicadores do data warehouse e IA. Next.js 16, TypeScript, Prisma, SQL Server.">
+  <meta name="theme-color" content="#07040f">
+  <link rel="canonical" href="https://fabianhenrick.github.io/projetos/portal-fca.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Portal FCA, gestão de resultados das lojas · Fabian Henrick">
+  <meta property="og:description" content="Fato, causa e ação, com indicadores do data warehouse e IA para rascunhar planos.">
+  <meta property="og:image" content="https://fabianhenrick.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="mast"><div class="wrap"><div class="pill"><a class="logo" href="../"><span class="mk">FH</span><span class="nm">Fabian Henrick</span></a><nav aria-label="Principal"><a href="../#projetos">Projetos</a><a class="opt" href="../#stack">Stack</a><a href="../#contato">Contato</a></nav><a class="btn btn-sm" href="../cv.html">Currículo</a></div></div></header>
+
+<main id="conteudo">
+  <header class="article-head">
+    <div class="wrap">
+      <a class="back" href="../#projetos">← Todos os projetos</a>
+      <p class="kicker">Trabalho 02 · <b>em produção</b></p>
+      <h1>Portal FCA</h1>
+      <p class="standfirst">Todo mês as lojas abaixo da meta explicam o que aconteceu e o que vão fazer. Isso vivia em planilha e apresentação. Transformei num sistema com histórico, responsável, prazo, projetos e IA que ajuda sem inventar.</p>
+      <dl class="byline">
+        <div><dt>Papel</dt><dd>Autor único, produto e código</dd></div>
+        <div><dt>Quando</dt><dd>jun a nov de 2026</dd></div>
+        <div><dt>Quem usa</dt><dd>Lojas, regionais, RH e diretoria</dd></div>
+        <div><dt>Base</dt><dd>Next.js 16, Prisma, SQL Server</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="plate"><div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel" aria-label="Telas reais do Portal FCA"><figure class="slide"><img src="../assets/shots/portal-fca/01.jpg" alt="Portal FCA: painel com fatos, causas por categoria e prazos" width="1396" height="698"><figcaption>Painel com fatos, causas por categoria e prazos</figcaption></figure><figure class="slide"><img src="../assets/shots/portal-fca/02.jpg" alt="Portal FCA: fatos recentes por loja e departamento" width="1396" height="698" loading="lazy"><figcaption>Fatos recentes por loja e departamento</figcaption></figure><figure class="slide"><img src="../assets/shots/portal-fca/03.jpg" alt="Portal FCA: detalhe do fato: fato, causa e ação lado a lado" width="1396" height="698" loading="lazy"><figcaption>Detalhe do fato: fato, causa e ação lado a lado</figcaption></figure><figure class="slide"><img src="../assets/shots/portal-fca/04.jpg" alt="Portal FCA: apresentação gerada automaticamente a partir do fato" width="1396" height="698" loading="lazy"><figcaption>Apresentação gerada automaticamente a partir do fato</figcaption></figure><figure class="slide"><img src="../assets/shots/portal-fca/05.jpg" alt="Portal FCA: resumo executivo do fato em um slide" width="1396" height="698" loading="lazy"><figcaption>Resumo executivo do fato em um slide</figcaption></figure><figure class="slide"><img src="../assets/shots/portal-fca/06.jpg" alt="Portal FCA: espinha de peixe (ishikawa) na apresentação" width="1396" height="698" loading="lazy"><figcaption>Espinha de peixe (Ishikawa) na apresentação</figcaption></figure></div><p class="shot-note">Telas reais do sistema. Nomes de pessoas, lojas, números e logos foram trocados por fictícios.</p></div>
+  </div>
+
+  <article class="wrap prose">
+    <section>
+      <h2>O problema</h2>
+      <div class="body">
+        <p>A rede tem um método de gestão bem definido. O <strong>fato</strong> é um indicador que saiu da meta, como venda ou conversão. A <strong>causa</strong> é analisada numa espinha de peixe com seis categorias: pessoas, gestão e processos, produto, cliente, estrutura e mercado. A <strong>ação</strong> tem o quê, quem, quando, onde, por quê, como e quanto.</p>
+        <p>O método funcionava, mas a ferramenta era planilha. Ninguém conseguia cobrar uma ação de três meses atrás, comparar lojas ou garantir que o gerente de uma loja não visse os números de outra.</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>O que eu construí</h2>
+      <div class="body">
+        <ul class="built">
+          <li><b>Fato, causa e ação.</b> O fato nasce de um indicador fora da meta, para uma loja, regional, sede, CD ou a rede inteira. As causas entram numa espinha de peixe interativa e as ações em 5W2H, com o responsável buscado no AD.</li>
+          <li><b>Ação vira projeto.</b> Cada ação gera um projeto com linha do tempo em Gantt editável por arrasto, evidências, avaliação da equipe e efetividade definida pelo gestor.</li>
+          <li><b>Comitês e checklists.</b> Grupos que compartilham projetos, e checklists que a regional aplica numa loja e acompanha as respostas.</li>
+          <li><b>Indicadores do data warehouse.</b> Venda contra meta por departamento, ativação de cartão, quadro, admissões, desligamentos e turnover, com os mesmos filtros do painel oficial para os números baterem.</li>
+          <li><b>Apresentação pronta.</b> Slides e versão de impressão para a reunião, com espinha de peixe, cronograma e status, e um texto de leitura dos dados gerado sem IA.</li>
+          <li><b>Planilhas.</b> Importação em duas etapas, com detecção de duplicados e uma transação por fato, e exportação com os filtros da tela.</li>
+          <li><b>Busca e mídia.</b> Busca que ignora acento e maiúscula. Fotos e vídeos enviados e servidos por streaming, sem segurar o arquivo na memória.</li>
+          <li><b>Governança.</b> Seis perfis, matriz de permissões editável, modo "ver como" só leitura, auditoria com quem está online e login único vindo do service desk.</li>
+        </ul>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>Como está montado</h2>
+      <div class="body">
+        <figure class="fig">
+          <div class="diagram" role="img" aria-label="Diagrama: lojas, regionais e RH acessam o app Next.js, que usa Prisma com SQL Server, autentica no Active Directory, lê indicadores do data warehouse, chama um provedor de IA configurável e guarda mídias num object storage.">
+            <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+              <rect class="bx" x="16" y="40" width="140" height="44" rx="6"/><text class="t" x="86" y="67" text-anchor="middle">Lojas</text>
+              <rect class="bx" x="16" y="100" width="140" height="44" rx="6"/><text class="t" x="86" y="127" text-anchor="middle">Regionais</text>
+              <rect class="bx" x="16" y="160" width="140" height="44" rx="6"/><text class="t" x="86" y="187" text-anchor="middle">RH · Diretoria</text>
+              <path class="ln" d="M156 62 H180 V182 H156"/>
+              <path class="ln" d="M156 122 H226" marker-end="url(#a2)"/>
+              <rect class="bx-a" x="228" y="74" width="230" height="96" rx="6"/>
+              <text class="t" x="343" y="104" text-anchor="middle">Next.js 16 · App Router</text>
+              <text class="ts" x="343" y="124" text-anchor="middle">Server Components</text>
+              <text class="ts" x="343" y="140" text-anchor="middle">Route Handlers · Zod</text>
+              <text class="ts" x="343" y="156" text-anchor="middle">permissão por recurso + where</text>
+              <path class="ln" d="M458 122 H500 M500 30 V250"/>
+              <path class="ln" d="M500 30 H546" marker-end="url(#a2)"/><path class="ln" d="M500 85 H546" marker-end="url(#a2)"/><path class="ln" d="M500 140 H546" marker-end="url(#a2)"/><path class="ln" d="M500 195 H546" marker-end="url(#a2)"/><path class="ln" d="M500 250 H546" marker-end="url(#a2)"/>
+              <rect class="bx" x="548" y="10" width="196" height="40" rx="6"/><text class="t" x="646" y="35" text-anchor="middle">Prisma → SQL Server</text>
+              <rect class="bx" x="548" y="65" width="196" height="40" rx="6"/><text class="t" x="646" y="90" text-anchor="middle">Active Directory (LDAPS)</text>
+              <rect class="bx" x="548" y="120" width="196" height="40" rx="6"/><text class="t" x="646" y="145" text-anchor="middle">Data warehouse</text>
+              <rect class="bx-a" x="548" y="175" width="196" height="40" rx="6"/><text class="t" x="646" y="200" text-anchor="middle">IA: Claude API ou Ollama</text>
+              <rect class="bx" x="548" y="230" width="196" height="40" rx="6"/><text class="t" x="646" y="255" text-anchor="middle">Object storage (S3)</text>
+              <path class="ln dash" d="M86 204 V272 H520 V250"/>
+              <text class="lbl" x="300" y="266" text-anchor="middle">upload direto do navegador · URL pré-assinada</text>
+            </svg>
+          </div>
+          <figcaption><b>Fig. 2.</b> O provedor de IA é configurável: modelo local quando o dado não pode sair da rede, ou a API da Anthropic.</figcaption>
+        </figure>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>As partes difíceis</h2>
+      <div class="body">
+        <ol class="hard">
+          <li>
+            <h3>IA que narra, não inventa</h3>
+            <p>As métricas são calculadas antes pela mesma função que desenha os gráficos, e o prompt proíbe criar números. A resposta vem em JSON validado com Zod. Depois, o sistema extrai os dados que só existem naquele fato e confere se o texto cita pelo menos três deles; se não citar, gera uma vez de novo com um reforço. Sugestão fica separada das ações reais até alguém revisar, e cada geração registra o modelo usado.</p>
+            <p class="tech">Ollama (padrão, dado fica na rede) ou Claude API · Zod · auditoria · liberação por chave</p>
+          </li>
+          <li>
+            <h3>Cada um vê só o que é seu</h3>
+            <p>Toda rota checa a permissão do recurso, e toda consulta recebe um filtro do Prisma montado pela posição da pessoa na hierarquia. Gestores enxergam os subordinados seguindo a cadeia de gestores do AD. Assim, nem um bug de tela vaza dado de outra loja.</p>
+          </li>
+          <li>
+            <h3>"Ver como" sem risco</h3>
+            <p>O suporte precisa enxergar o sistema como um usuário. O modo usa um token separado, de duas horas, e todas as regras recebem a conta visualizada sem saber do modo. A proteção contra escrita fica num ponto só, no proxy, e bloqueia qualquer alteração enquanto o modo estiver ativo.</p>
+          </li>
+          <li>
+            <h3>Data warehouse em fração de segundo</h3>
+            <p>Os indicadores traziam linhas diárias e levavam cerca de 11 segundos. Passei a agregar no próprio warehouse e a guardar em cache por 15 minutos; se a consulta falha, o indicador aparece como indisponível em vez de quebrar a tela.</p>
+          </li>
+          <li>
+            <h3>Três bancos em seis meses</h3>
+            <p>PostgreSQL, depois MySQL, depois SQL Server, acompanhando a infraestrutura. Enums viraram texto validado na aplicação, relações passaram a ser controladas pelo Prisma com índices explícitos, e um script levou os dados de um banco para o outro.</p>
+          </li>
+          <li>
+            <h3>O cabeçalho que trancou o portal</h3>
+            <p>Um HSTS fez os navegadores exigirem HTTPS numa porta que falava HTTP, e o bloqueio ficou gravado em cada navegador. Deixei o recurso desligado por padrão e criei um modo que envia <code>max-age=0</code> para destravar quem foi afetado.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>O que mudou</h2>
+      <div class="body">
+        <ul class="changed">
+          <li>A reunião mensal parte de dados, não de planilha montada na véspera.</li>
+          <li>Ação atrasada aparece, com nome e prazo.</li>
+          <li>A apresentação sai pronta do sistema, e o tempo da reunião vai para causa e ação.</li>
+        </ul>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>Ficha técnica</h2>
+      <div class="body">
+        <p class="tags">Next.js 16 · React 19 · TypeScript · Tailwind 4 · Zod · Prisma 7 · SQL Server · LDAPS (ldapts) · jose/JWT · S3 · ExcelJS · Amazon Redshift · Claude API · Ollama · Windows Server · PowerShell</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+  </article>
+
+  <nav class="wrap next-read" aria-label="Outros trabalhos">
+    <a href="portal-ti.html"><small>Anterior</small><b>Portal TI</b></a>
+    <a href="service-desk.html"><small>Próximo</small><b>Service Desk</b></a>
+  </nav>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Fabian Henrick · São Paulo, 2026</span><a href="mailto:fabianhenrick@gmail.com">fabianhenrick@gmail.com</a></div></footer>
+</body>
+</html>

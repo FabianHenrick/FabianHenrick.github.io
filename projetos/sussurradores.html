@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sussurradores, site e loja de e-sports · Fabian Henrick</title>
+  <meta name="description" content="Freelance: site e loja de uma organização de e-sports com Next.js 15, Supabase, Mercado Pago (PIX e cartão), frete dos Correios e testes de ponta a ponta com Playwright.">
+  <meta name="theme-color" content="#07040f">
+  <link rel="canonical" href="https://fabianhenrick.github.io/projetos/sussurradores.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sussurradores, site e loja de e-sports · Fabian Henrick">
+  <meta property="og:description" content="Loja com PIX, cartão e frete dos Correios, protegida por testes de ponta a ponta.">
+  <meta property="og:image" content="https://fabianhenrick.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="mast"><div class="wrap"><div class="pill"><a class="logo" href="../"><span class="mk">FH</span><span class="nm">Fabian Henrick</span></a><nav aria-label="Principal"><a href="../#projetos">Projetos</a><a class="opt" href="../#stack">Stack</a><a href="../#contato">Contato</a></nav><a class="btn btn-sm" href="../cv.html">Currículo</a></div></div></header>
+
+<main id="conteudo">
+  <header class="article-head">
+    <div class="wrap">
+      <a class="back" href="../#projetos">← Todos os projetos</a>
+      <p class="kicker">Trabalho 05 · freelance · <b>pré-lançamento</b></p>
+      <h1>Sussurradores</h1>
+      <p class="standfirst">Um time de e-sports com equipes de Valorant, LoL, CS2 e Free Fire queria um site próprio e uma loja que vendesse de verdade. Fiz os dois, sozinho, e agora estamos na reta final antes de abrir.</p>
+      <dl class="byline">
+        <div><dt>Papel</dt><dd>Tudo: código, testes, publicação</dd></div>
+        <div><dt>Quando</dt><dd>ago de 2025 a nov de 2026</dd></div>
+        <div><dt>Status</dt><dd>Pré-lançamento</dd></div>
+        <div><dt>Base</dt><dd>Next.js 15, Supabase, Mercado Pago</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="plate"><div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel" aria-label="Telas do Sussurradores"><figure class="slide"><img src="../assets/shots/sussurradores/01.jpg" alt="Sussurradores: home com destaque do programa de sócios" width="1396" height="698"><figcaption>Home com destaque do programa de sócios</figcaption></figure><figure class="slide"><img src="../assets/shots/sussurradores/02.jpg" alt="Sussurradores: destaques da loja oficial" width="1396" height="698" loading="lazy"><figcaption>Destaques da loja oficial</figcaption></figure><figure class="slide"><img src="../assets/shots/sussurradores/03.jpg" alt="Sussurradores: página do produto com personalização de nome" width="1396" height="698" loading="lazy"><figcaption>Página do produto com personalização de nome</figcaption></figure><figure class="slide"><img src="../assets/shots/sussurradores/04.jpg" alt="Sussurradores: chaveamento do campeonato gerado a partir dos placares" width="1396" height="698" loading="lazy"><figcaption>Chaveamento do campeonato gerado a partir dos placares</figcaption></figure><figure class="slide"><img src="../assets/shots/sussurradores/05.jpg" alt="Sussurradores: painel administrativo" width="1396" height="698" loading="lazy"><figcaption>Painel administrativo</figcaption></figure><figure class="slide"><img src="../assets/shots/sussurradores/06.jpg" alt="Sussurradores: gestão de pedidos com status de pagamento e envio" width="1396" height="698" loading="lazy"><figcaption>Gestão de pedidos com status de pagamento e envio</figcaption></figure></div><p class="shot-note">Telas geradas a partir do código do projeto, rodando com dados de exemplo enquanto a loja não é lançada.</p></div>
+  </div>
+
+  <article class="wrap prose">
+    <section>
+      <h2>O pedido</h2>
+      <div class="body">
+        <p>Notícias, times, jogadores, campeonatos e partidas num lugar só. E uma loja com carrinho, PIX e cartão, frete calculado pelo CEP, e-mail de confirmação e um painel para a equipe cadastrar produto e acompanhar pedido sem me chamar.</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>O que eu construí</h2>
+      <div class="body">
+        <ul class="built">
+          <li><b>O site.</b> Notícias, times e jogadores, campeonatos com chaveamento, parceiros e tema claro e escuro.</li>
+          <li><b>A loja.</b> Catálogo com galeria, estoque, carrinho e uniforme personalizado com nome, com taxa extra.</li>
+          <li><b>Pagamento.</b> PIX com QR Code e cartão parcelado pelo Mercado Pago. O valor é sempre calculado no servidor.</li>
+          <li><b>Plano de sócio.</b> Assinatura com três planos e uma tabela de preços única, usada no checkout e na validação do pagamento.</li>
+          <li><b>Frete com plano B.</b> API dos Correios, e quando ela cai, consulta de CEP e tabela por estado.</li>
+          <li><b>E-mails.</b> Pedido recebido, aprovado, enviado com rastreio, entregue, cancelado, PIX expirado e assinatura ativada.</li>
+          <li><b>Painel.</b> Produtos com imagens, estoque, pedidos com rastreio, notícias, jogadores, campeonatos com editor de chave e configurações.</li>
+          <li><b>Testes.</b> Cerca de 32 testes Playwright: login, celular, loja até o pagamento, segurança do webhook e lógica da chave.</li>
+        </ul>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>Como está montado</h2>
+      <div class="body">
+        <figure class="fig">
+          <div class="diagram" role="img" aria-label="Diagrama: o navegador acessa o app Next.js, que usa Supabase com Postgres e Prisma, e integra com Mercado Pago, Correios e Resend.">
+            <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+              <rect class="bx" x="40" y="88" width="140" height="50" rx="6"/><text class="t" x="110" y="118" text-anchor="middle">Navegador</text>
+              <path class="ln" d="M180 113 H276" marker-end="url(#a5)"/><text class="lbl" x="228" y="104" text-anchor="middle">HTTPS</text>
+              <rect class="bx-a" x="278" y="72" width="200" height="82" rx="6"/><text class="t" x="378" y="104" text-anchor="middle">Next.js 15</text><text class="ts" x="378" y="122" text-anchor="middle">App Router · Prisma</text><text class="ts" x="378" y="138" text-anchor="middle">CSP com nonce · rate limit</text>
+              <path class="ln" d="M478 113 H530 M530 30 V200"/>
+              <path class="ln" d="M530 30 H566" marker-end="url(#a5)"/><path class="ln" d="M530 87 H566" marker-end="url(#a5)"/><path class="ln" d="M530 143 H566" marker-end="url(#a5)"/><path class="ln" d="M530 200 H566" marker-end="url(#a5)"/>
+              <rect class="bx" x="568" y="10" width="180" height="40" rx="6"/><text class="t" x="658" y="35" text-anchor="middle">Supabase · Postgres</text>
+              <rect class="bx" x="568" y="67" width="180" height="40" rx="6"/><text class="t" x="658" y="92" text-anchor="middle">Mercado Pago ⇄ webhook</text>
+              <rect class="bx" x="568" y="123" width="180" height="40" rx="6"/><text class="t" x="658" y="148" text-anchor="middle">Correios · frete</text>
+              <rect class="bx" x="568" y="180" width="180" height="40" rx="6"/><text class="t" x="658" y="205" text-anchor="middle">Resend · e-mail</text>
+            </svg>
+          </div>
+          <figcaption><b>Fig. 2.</b> O pedido só muda de status quando o Mercado Pago confirma pelo webhook.</figcaption>
+        </figure>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>As partes difíceis</h2>
+      <div class="body">
+        <ol class="hard">
+          <li>
+            <h3>Pago é quando o banco diz que pagou</h3>
+            <p>O webhook do Mercado Pago só é aceito com assinatura válida, comparada em tempo constante, e com carimbo de tempo recente para impedir reenvio. O valor pago é conferido com o esperado e, se não bater, a equipe recebe um alerta.</p>
+          </li>
+          <li>
+            <h3>Segurança de verdade</h3>
+            <p>Regras por linha no Postgres bloqueiam a API pública do banco, upload só para administrador, política de conteúdo com nonce e limite de tentativas guardado no banco por IP e e-mail. Atualizei o framework depois de uma falha crítica divulgada.</p>
+          </li>
+          <li>
+            <h3>Servidor barato e endurecido</h3>
+            <p>VPS no Brasil com Docker e HTTPS automático, firewall, bloqueio de força bruta, login só por chave, atualizações automáticas e backup diário do banco.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>Onde está</h2>
+      <div class="body">
+        <p>A loja está construída e testada. Faltam ajustes de lançamento, como as credenciais de produção do pagamento e os textos finais de privacidade. Quando abrir, este estudo de caso ganha o link.</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section>
+      <h2>Ficha técnica</h2>
+      <div class="body">
+        <p class="tags">Next.js 15 · React 19 · TypeScript · Tailwind 4 · shadcn/ui · Prisma 7 · Supabase (Postgres, Auth, Storage) · Mercado Pago · API dos Correios · Resend · Playwright</p>
+      </div>
+      <div class="spacer"></div>
+    </section>
+  </article>
+
+  <nav class="wrap next-read" aria-label="Outros trabalhos">
+    <a href="provisioner.html"><small>Anterior</small><b>Provisioner</b></a>
+    <a href="../#contato"><small>Fim</small><b>Vamos conversar</b></a>
+  </nav>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Fabian Henrick · São Paulo, 2026</span><a href="mailto:fabianhenrick@gmail.com">fabianhenrick@gmail.com</a></div></footer>
+</body>
+</html>
