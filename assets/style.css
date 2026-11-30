@@ -434,3 +434,4 @@ html, body { overflow-x: clip; }
   .carousel .dots button { width: 6px; height: 6px; } .carousel .dots button[aria-current="true"] { width: 16px; }
   .carousel .nav { width: 28px; height: 28px; margin-top: -14px; font-size: 15px; }
 }
+.kicker-hero { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--violet-2); margin: 26px 0 8px; }

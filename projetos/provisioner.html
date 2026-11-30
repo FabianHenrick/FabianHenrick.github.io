@@ -27,54 +27,29 @@
   <header class="article-head">
     <div class="wrap">
       <a class="back" href="../#projetos">← Todos os projetos</a>
-      <p class="kicker">Projeto 04 · <b>em uso</b></p>
+      <p class="kicker">Projeto 04 · <b>Em uso</b></p>
       <h1>Provisioner</h1>
-      <p class="standfirst">Preparar um computador novo era um script .bat e uma lista de passos na cabeça de cada técnico. Virou um app: escolhe o setor, clica, e a máquina sai pronta.</p>
-      <dl class="byline">
-        <div><dt>Papel</dt><dd>Autor</dd></div>
-        <div><dt>Quando</dt><dd>2026, versão 2 em novembro</dd></div>
-        <div><dt>Quem usa</dt><dd>Técnicos de TI</dd></div>
-        <div><dt>Base</dt><dd>Electron, PowerShell</dd></div>
-      </dl>
+      <p class="standfirst">Aplicação desktop para provisionamento de estações Windows. Substituiu um script .bat e procedimentos manuais por um processo padronizado por perfil de setor.</p>
+      <dl class="byline"><div><dt>Função</dt><dd>Desenvolvimento (autor)</dd></div><div><dt>Período</dt><dd>2026 (versão 2.0 em novembro)</dd></div><div><dt>Usuários</dt><dd>Equipe técnica de TI</dd></div><div><dt>Stack</dt><dd>Electron, PowerShell</dd></div></dl>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="plate"><div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel" aria-label="Telas reais do Provisioner"><figure class="slide"><img src="../assets/shots/provisioner/01.jpg" alt="Provisioner: escolha do setor e plano do que será feito" width="1396" height="698"><figcaption>Escolha do setor e plano do que será feito</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/02.jpg" alt="Provisioner: ingresso no domínio com validação no ad" width="1396" height="698" loading="lazy"><figcaption>Ingresso no domínio com validação no AD</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/03.jpg" alt="Provisioner: instalação com progresso e log em tempo real" width="1396" height="698" loading="lazy"><figcaption>Instalação com progresso e log em tempo real</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/04.jpg" alt="Provisioner: configuração central editável pela interface" width="1396" height="698" loading="lazy"><figcaption>Configuração central editável pela interface</figcaption></figure></div><p class="shot-note">Telas reais do sistema. Nomes de pessoas, lojas, números e logos foram trocados por fictícios.</p></div>
-  </div>
+  <div class="wrap"><div class="plate"><div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel" aria-label="Telas reais do Provisioner"><figure class="slide"><img src="../assets/shots/provisioner/01.jpg" alt="Provisioner: escolha do setor e plano do que será feito" width="1396" height="698"><figcaption>Escolha do setor e plano do que será feito</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/02.jpg" alt="Provisioner: ingresso no domínio com validação no ad" width="1396" height="698" loading="lazy"><figcaption>Ingresso no domínio com validação no AD</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/03.jpg" alt="Provisioner: instalação com progresso e log em tempo real" width="1396" height="698" loading="lazy"><figcaption>Instalação com progresso e log em tempo real</figcaption></figure><figure class="slide"><img src="../assets/shots/provisioner/04.jpg" alt="Provisioner: configuração central editável pela interface" width="1396" height="698" loading="lazy"><figcaption>Configuração central editável pela interface</figcaption></figure></div><p class="shot-note">Telas reais do sistema, com nomes de pessoas, lojas, valores e logotipos substituídos por dados fictícios.</p></div></div>
 
   <article class="wrap prose">
     <section>
-      <h2>O problema</h2>
-      <div class="body">
-        <p>Cada máquina nova pedia a mesma sequência: colocar no domínio na unidade certa, instalar o pacote Office, o antivírus, os certificados, os sistemas da loja. Era demorado, e duas máquinas do mesmo setor raramente saíam iguais. Mudar a lista de programas significava editar o script e espalhar a versão nova.</p>
-      </div>
+      <h2>Contexto</h2>
+      <div class="body"><p>A preparação de cada estação exigia uma sequência manual: ingresso no domínio na OU correta e instalação do pacote Office, do antivírus, dos certificados e dos sistemas de loja. O processo era demorado, sujeito a variações entre técnicos, e qualquer alteração na lista de programas exigia a redistribuição do script.</p></div>
       <div class="spacer"></div>
     </section>
-
     <section>
-      <h2>O que eu construí</h2>
-      <div class="body">
-        <ul class="built">
-          <li><b>Perfis por setor.</b> Lojas e escritório, com PDV, CFTV, estoque, gerência e outros. Cada perfil tem programas, tarefas e certificados, e um resumo antes de executar.</li>
-          <li><b>Catálogo de programas.</b> Instaladores com parâmetros silenciosos, cópia local quando rodar pela rede falha, códigos de sucesso que pedem reinício e detecção de programa já instalado por caminho ou registro.</li>
-          <li><b>Ingresso no domínio.</b> As OUs são lidas do AD por LDAP e mostradas numa árvore com filtro. O nome do computador é validado no AD enquanto se digita, e o app nunca sobrescreve uma conta existente.</li>
-          <li><b>Retomada após reinício.</b> Uma tarefa agendada reabre o app no próximo logon de qualquer administrador, seja qual for o idioma do Windows.</li>
-          <li><b>Office com progresso real.</b> Etapas lidas do registro do Click-to-Run combinadas com os bytes gravados em disco, com velocidade, aviso de travamento e diagnóstico.</li>
-          <li><b>Antivírus como SYSTEM.</b> Uma tarefa temporária roda o instalador com a conta do sistema e é removida no final.</li>
-          <li><b>Certificados e .NET 3.5.</b> Importação de certificados .pfx com validade e titular, e DISM com verificações antes de rodar (reinício pendente, serviço ocupado, WSUS).</li>
-          <li><b>Sistema e rede.</b> Energia, Wi-Fi, IPv6, extensões de arquivo, admin local e acesso à rede com mensagens claras para cada erro.</li>
-          <li><b>Configuração central e painel.</b> Um arquivo na rede vale para todas as máquinas, editável numa tela de administração. Logs com retenção, e o resumo nunca mostra "concluído" se algo não se confirmou.</li>
-        </ul>
-      </div>
+      <h2>Funcionalidades</h2>
+      <div class="body"><ul class="built"><li><b>Perfis por setor.</b> Perfis para lojas e escritório (PDV, CFTV, estoque, gerência, entre outros), cada um com programas, tarefas e certificados, e resumo de execução prévio.</li><li><b>Catálogo de programas.</b> Instaladores com parâmetros silenciosos, cópia local quando a execução via rede falha, tratamento de códigos de retorno que exigem reinicialização e detecção de software instalado por caminho ou registro.</li><li><b>Ingresso no domínio.</b> Listagem de OUs via LDAP em estrutura de árvore com filtro, validação do nome do computador no AD durante a digitação e bloqueio de sobrescrita de contas existentes.</li><li><b>Continuidade após reinicialização.</b> Tarefa agendada que reabre a aplicação no próximo logon de um administrador, independentemente do idioma do sistema operacional.</li><li><b>Progresso do Office.</b> Acompanhamento do Click-to-Run por estados no registro combinados com o volume gravado em disco, com velocidade, detecção de travamento e diagnóstico.</li><li><b>Execução como SYSTEM.</b> Instalação do antivírus por tarefa agendada temporária sob a conta SYSTEM, removida ao final do processo.</li><li><b>Certificados e .NET 3.5.</b> Importação de certificados .pfx com validação de titular e vigência; DISM com verificações prévias (reinicialização pendente, serviço ocupado e WSUS).</li><li><b>Sistema e rede.</b> Plano de energia, Wi-Fi, IPv6, extensões de arquivo, administrador local e conexão a compartilhamentos com tratamento de códigos de erro.</li><li><b>Configuração centralizada.</b> Arquivo em compartilhamento de rede aplicado a todas as estações e editável por interface administrativa; logs com retenção e relatório final sem indicação de conclusão para etapas não confirmadas.</li></ul></div>
       <div class="spacer"></div>
     </section>
-
     <section>
       <h2>Arquitetura</h2>
-      <div class="body">
-        <figure class="fig">
-          <div class="diagram" role="img" aria-label="Diagrama: a interface Electron conversa com o processo principal, que lê a configuração na rede, grava log e executa PowerShell codificado que mexe no Windows: domínio, DISM, registro e instaladores.">
+      <div class="body"><figure class="fig"><div class="diagram" role="img" aria-label="Diagrama: a interface Electron conversa com o processo principal, que lê a configuração na rede, grava log e executa PowerShell codificado que mexe no Windows: domínio, DISM, registro e instaladores.">
             <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
               <rect class="bx" x="16" y="70" width="150" height="56" rx="6"/><text class="t" x="91" y="95" text-anchor="middle">Interface</text><text class="ts" x="91" y="112" text-anchor="middle">Electron renderer</text>
@@ -89,59 +64,22 @@
               <path class="ln" d="M564 98 H606" marker-end="url(#a4)"/>
               <rect class="bx" x="608" y="44" width="140" height="108" rx="6"/><text class="t" x="678" y="70" text-anchor="middle">Windows</text><text class="ts" x="678" y="92" text-anchor="middle">domínio / OU</text><text class="ts" x="678" y="110" text-anchor="middle">DISM · registro</text><text class="ts" x="678" y="128" text-anchor="middle">instaladores</text>
             </svg>
-          </div>
-          <figcaption>A interface nunca executa nada sozinha: tudo passa pelo processo principal, que roda elevado.</figcaption>
-        </figure>
-      </div>
+          </div><figcaption>A interface não executa comandos diretamente: todas as operações passam pelo processo principal, executado com privilégios elevados.</figcaption></figure></div>
       <div class="spacer"></div>
     </section>
-
     <section>
       <h2>Desafios técnicos</h2>
-      <div class="body">
-        <ol class="hard">
-          <li>
-            <h3>Scripts removidos pelo antivírus</h3>
-            <p>Os .ps1 temporários sumiam antes de rodar. Parei de gravar arquivo: os scripts vão direto para o PowerShell com <code>-EncodedCommand</code>, e parâmetros e senhas chegam por entrada padrão em JSON, nunca na linha de comando nem no disco.</p>
-          </li>
-          <li>
-            <h3>OUs com acento não encontradas</h3>
-            <p>A entrada padrão do PowerShell 5.1 não chegava em UTF-8, então uma OU com acento não era encontrada no AD. Corrigi a codificação nas duas pontas.</p>
-          </li>
-          <li>
-            <h3>Instalador sem privilégio</h3>
-            <p>Uma política removia do administrador um privilégio que o instalador do antivírus exige. A saída foi executar como SYSTEM por uma tarefa agendada temporária.</p>
-          </li>
-          <li>
-            <h3>Detecção incorreta do Office</h3>
-            <p>O instalador com parâmetro só mostrava a ajuda e fechava, e a detecção dizia que o Office estava instalado quando não estava. Mudei a forma de executar e passei a detectar pelos produtos registrados no Click-to-Run.</p>
-          </li>
-          <li>
-            <h3>Acesso à rede no modo administrador</h3>
-            <p>Rodando elevado, o app não enxerga as unidades mapeadas nem as credenciais da sessão. Passei a conectar a rede explicitamente, tratando cada código de erro com uma mensagem que o técnico entende.</p>
-          </li>
-        </ol>
-      </div>
+      <div class="body"><ol class="hard"><li><h3>Remoção de scripts pelo antivírus</h3><p>Arquivos .ps1 temporários eram removidos antes da execução. Os scripts passaram a ser executados via <code>-EncodedCommand</code>, com parâmetros e credenciais enviados por entrada padrão em JSON, sem exposição em linha de comando ou em disco.</p></li><li><h3>Codificação no PowerShell 5.1</h3><p>A entrada padrão não era interpretada como UTF-8, o que impedia a localização de OUs com acentuação no AD. A codificação foi ajustada nas duas extremidades da comunicação.</p></li><li><h3>Privilégio exigido pelo instalador</h3><p>Uma política de grupo removia do token do administrador um privilégio exigido pelo instalador do antivírus. A instalação passou a ocorrer sob a conta SYSTEM, por tarefa agendada temporária.</p></li><li><h3>Detecção do Office</h3><p>O instalador executado com parâmetros exibia apenas a ajuda, e a detecção indicava uma instalação inexistente. A forma de execução foi ajustada e a detecção passou a utilizar os produtos registrados no Click-to-Run.</p></li><li><h3>Acesso à rede em processo elevado</h3><p>Processos elevados não acessam unidades mapeadas nem as credenciais da sessão do usuário. A conexão aos compartilhamentos passou a ser explícita, com tratamento específico para cada código de erro.</p></li></ol></div>
       <div class="spacer"></div>
     </section>
-
     <section>
       <h2>Resultados</h2>
-      <div class="body">
-        <ul class="changed">
-          <li>Máquina pronta em poucos cliques, sem roteiro decorado.</li>
-          <li>Duas máquinas do mesmo setor saem iguais, seja qual for o técnico.</li>
-          <li>Trocar um programa da lista é editar um arquivo, não gerar outro executável.</li>
-        </ul>
-      </div>
+      <div class="body"><ul class="changed"><li>Provisionamento de estações por perfil, sem roteiro manual.</li><li>Padronização das estações de um mesmo setor, independentemente do técnico.</li><li>Atualização do catálogo de programas sem nova compilação do executável.</li></ul></div>
       <div class="spacer"></div>
     </section>
-
     <section>
       <h2>Tecnologias</h2>
-      <div class="body">
-        <p class="tags">Electron 31 · electron-builder (NSIS e portátil) · Node.js · JavaScript · HTML/CSS · PowerShell · Active Directory · DISM</p>
-      </div>
+      <div class="body"><p class="tags">Electron 31 · electron-builder (NSIS e portátil) · Node.js · JavaScript · HTML/CSS · PowerShell · Active Directory · DISM</p></div>
       <div class="spacer"></div>
     </section>
   </article>
