@@ -27,11 +27,11 @@
   <header class="article-head">
     <div class="wrap">
       <a class="back" href="../#projetos">← Todos os projetos</a>
-      <p class="kicker">Trabalho 05 · freelance · <b>pré-lançamento</b></p>
+      <p class="kicker">Projeto 05 · freelance · <b>pré-lançamento</b></p>
       <h1>Sussurradores</h1>
-      <p class="standfirst">Um time de e-sports com equipes de Valorant, LoL, CS2 e Free Fire queria um site próprio e uma loja que vendesse de verdade. Fiz os dois, sozinho, e agora estamos na reta final antes de abrir.</p>
+      <p class="standfirst">Um time de e-sports com equipes de Valorant, LoL, CS2 e Free Fire queria um site próprio e uma loja online. Desenvolvi os dois sozinho, e o projeto está na fase final antes do lançamento.</p>
       <dl class="byline">
-        <div><dt>Papel</dt><dd>Tudo: código, testes, publicação</dd></div>
+        <div><dt>Papel</dt><dd>Desenvolvimento, testes e publicação</dd></div>
         <div><dt>Quando</dt><dd>ago de 2025 a nov de 2026</dd></div>
         <div><dt>Status</dt><dd>Pré-lançamento</dd></div>
         <div><dt>Base</dt><dd>Next.js 15, Supabase, Mercado Pago</dd></div>
@@ -45,7 +45,7 @@
 
   <article class="wrap prose">
     <section>
-      <h2>O pedido</h2>
+      <h2>O que o cliente pediu</h2>
       <div class="body">
         <p>Notícias, times, jogadores, campeonatos e partidas num lugar só. E uma loja com carrinho, PIX e cartão, frete calculado pelo CEP, e-mail de confirmação e um painel para a equipe cadastrar produto e acompanhar pedido sem me chamar.</p>
       </div>
@@ -60,7 +60,7 @@
           <li><b>A loja.</b> Catálogo com galeria, estoque, carrinho e uniforme personalizado com nome, com taxa extra.</li>
           <li><b>Pagamento.</b> PIX com QR Code e cartão parcelado pelo Mercado Pago. O valor é sempre calculado no servidor.</li>
           <li><b>Plano de sócio.</b> Assinatura com três planos e uma tabela de preços única, usada no checkout e na validação do pagamento.</li>
-          <li><b>Frete com plano B.</b> API dos Correios, e quando ela cai, consulta de CEP e tabela por estado.</li>
+          <li><b>Frete.</b> API dos Correios, e quando ela cai, consulta de CEP e tabela por estado.</li>
           <li><b>E-mails.</b> Pedido recebido, aprovado, enviado com rastreio, entregue, cancelado, PIX expirado e assinatura ativada.</li>
           <li><b>Painel.</b> Produtos com imagens, estoque, pedidos com rastreio, notícias, jogadores, campeonatos com editor de chave e configurações.</li>
           <li><b>Testes.</b> Cerca de 32 testes Playwright: login, celular, loja até o pagamento, segurança do webhook e lógica da chave.</li>
@@ -70,7 +70,7 @@
     </section>
 
     <section>
-      <h2>Como está montado</h2>
+      <h2>Arquitetura</h2>
       <div class="body">
         <figure class="fig">
           <div class="diagram" role="img" aria-label="Diagrama: o navegador acessa o app Next.js, que usa Supabase com Postgres e Prisma, e integra com Mercado Pago, Correios e Resend.">
@@ -87,26 +87,26 @@
               <rect class="bx" x="568" y="180" width="180" height="40" rx="6"/><text class="t" x="658" y="205" text-anchor="middle">Resend · e-mail</text>
             </svg>
           </div>
-          <figcaption><b>Fig. 2.</b> O pedido só muda de status quando o Mercado Pago confirma pelo webhook.</figcaption>
+          <figcaption>O pedido só muda de status quando o Mercado Pago confirma pelo webhook.</figcaption>
         </figure>
       </div>
       <div class="spacer"></div>
     </section>
 
     <section>
-      <h2>As partes difíceis</h2>
+      <h2>Desafios técnicos</h2>
       <div class="body">
         <ol class="hard">
           <li>
-            <h3>Pago é quando o banco diz que pagou</h3>
+            <h3>Confirmação de pagamento pelo webhook</h3>
             <p>O webhook do Mercado Pago só é aceito com assinatura válida, comparada em tempo constante, e com carimbo de tempo recente para impedir reenvio. O valor pago é conferido com o esperado e, se não bater, a equipe recebe um alerta.</p>
           </li>
           <li>
-            <h3>Segurança de verdade</h3>
+            <h3>Segurança</h3>
             <p>Regras por linha no Postgres bloqueiam a API pública do banco, upload só para administrador, política de conteúdo com nonce e limite de tentativas guardado no banco por IP e e-mail. Atualizei o framework depois de uma falha crítica divulgada.</p>
           </li>
           <li>
-            <h3>Servidor barato e endurecido</h3>
+            <h3>Servidor de baixo custo</h3>
             <p>VPS no Brasil com Docker e HTTPS automático, firewall, bloqueio de força bruta, login só por chave, atualizações automáticas e backup diário do banco.</p>
           </li>
         </ol>
@@ -115,7 +115,7 @@
     </section>
 
     <section>
-      <h2>Onde está</h2>
+      <h2>Situação atual</h2>
       <div class="body">
         <p>A loja está construída e testada. Faltam ajustes de lançamento, como as credenciais de produção do pagamento e os textos finais de privacidade. Quando abrir, este estudo de caso ganha o link.</p>
       </div>
@@ -123,7 +123,7 @@
     </section>
 
     <section>
-      <h2>Ficha técnica</h2>
+      <h2>Tecnologias</h2>
       <div class="body">
         <p class="tags">Next.js 15 · React 19 · TypeScript · Tailwind 4 · shadcn/ui · Prisma 7 · Supabase (Postgres, Auth, Storage) · Mercado Pago · API dos Correios · Resend · Playwright</p>
       </div>
@@ -133,7 +133,7 @@
 
   <nav class="wrap next-read" aria-label="Outros trabalhos">
     <a href="provisioner.html"><small>Anterior</small><b>Provisioner</b></a>
-    <a href="../#contato"><small>Fim</small><b>Vamos conversar</b></a>
+    <a href="../#contato"><small>Contato</small><b>Vamos conversar</b></a>
   </nav>
 </main>
 

@@ -127,7 +127,7 @@
     </section>
 
     <section>
-      <h2>Como está montado</h2>
+      <h2>Arquitetura</h2>
       <div class="body">
         <figure class="fig">
           <div class="diagram" role="img" aria-label="Diagrama: equipe de TI, gestores e a TV acessam a SPA React, que conversa com a API Node por REST e SSE. A API usa SQL Server e integra com Active Directory, Microsoft 365 e MDM, data warehouse e o service desk. Um poller SNMP lê firewalls, switches e access points.">
@@ -154,42 +154,42 @@
               <rect class="bx" x="198" y="216" width="150" height="50" rx="8"/><text class="t" x="273" y="238" text-anchor="middle">Firewalls · switches</text><text class="ts" x="273" y="255" text-anchor="middle">APs · câmeras</text>
             </svg>
           </div>
-          <figcaption><b>Fig. 2.</b> Em roxo, o que desenhei e implementei. Os pollers rodam no servidor porque só ele tem rota até a rede das lojas.</figcaption>
+          <figcaption>Em roxo, o que desenhei e implementei. Os pollers rodam no servidor porque só ele tem rota até a rede das lojas.</figcaption>
         </figure>
       </div>
       <div class="spacer"></div>
     </section>
 
     <section>
-      <h2>As partes difíceis</h2>
+      <h2>Desafios técnicos</h2>
       <div class="body">
         <ol class="hard">
           <li>
-            <h3>Monitorar sem gritar lobo</h3>
+            <h3>Evitar alarmes falsos no monitoramento</h3>
             <p>Link de loja passa por VPN e SD-WAN, e ping perde pacote. Uso três pacotes e três tentativas antes de alertar. Não caio para teste de porta quando o ping falha, porque a operadora responde nas portas mesmo com a VPN fora, e isso esconderia a queda. Serviço web é testado pelo texto esperado na página, não só pelo status. E o chamado só reabre depois que o alvo fica estável por alguns minutos.</p>
             <p class="tech">ICMP · HTTP com texto esperado · Event Log remoto · cooldown</p>
           </li>
           <li>
-            <h3>Fazer o SNMP dizer a verdade</h3>
+            <h3>Leitura correta dos firewalls por SNMP</h3>
             <p>A primeira versão mostrava interfaces internas e um modem sem uso. Fui aos dados reais das lojas, passei a escolher os uplinks pelo nome exato e achei na MIB do fabricante os contadores certos de access points. Trocar a varredura da árvore inteira por leituras pontuais acelerou a coleta.</p>
             <p class="tech">IF-MIB · MIB do fabricante · net-snmp</p>
           </li>
           <li>
-            <h3>Assinatura eletrônica que não falha</h3>
-            <p>O PDF assinado é montado no navegador, página a página. No caminho apareceram a imagem que não carregava por falta de CORS, a segunda página em branco e a assinatura que saía vazia porque a imagem ainda não tinha terminado de decodificar. Cada um virou uma correção.</p>
+            <h3>Geração do PDF assinado no navegador</h3>
+            <p>O PDF assinado é montado no navegador, página a página. No caminho apareceram a imagem que não carregava por falta de CORS, a segunda página em branco e a assinatura que saía vazia porque a imagem ainda não tinha terminado de decodificar. Corrigi cada um desses casos.</p>
             <p class="tech">html2canvas · jsPDF · rota pública com IP registrado no servidor</p>
           </li>
           <li>
-            <h3>Trocar de banco sem reescrever o sistema</h3>
+            <h3>Migração de MySQL para SQL Server</h3>
             <p>O portal nasceu em MySQL e foi para SQL Server. Escrevi um adaptador que mantém a mesma interface de consulta para os dois, e cada módulo cria e ajusta as próprias tabelas na inicialização, de forma idempotente.</p>
           </li>
           <li>
-            <h3>A tela branca</h3>
+            <h3>Lentidão no carregamento</h3>
             <p>O portal demorava para abrir. Medi antes de mexer: as respostas da API eram pequenas, e o problema estava num bundle único de uns 1,8 MB, numa checagem de permissão que travava a navegação e em chamadas ao AD sem timeout. Dividi o código por rota com pré-carregamento, coloquei cache e timeouts.</p>
             <p class="tech">React.lazy · Vite manualChunks · timeouts LDAP</p>
           </li>
           <li>
-            <h3>O serviço que morria junto</h3>
+            <h3>Serviço caindo em produção</h3>
             <p>Em produção, um <code>taskkill</code> em processos Node derrubava o gerenciador de processos junto com a aplicação. Troquei por um supervisor em PowerShell e um watchdog que verifica se a porta realmente responde, não só se o processo existe.</p>
           </li>
         </ol>
@@ -198,7 +198,7 @@
     </section>
 
     <section>
-      <h2>O que mudou</h2>
+      <h2>Resultados</h2>
       <div class="body">
         <ul class="changed">
           <li>A equipe olha para a TV e sabe em segundos qual loja caiu e o que caiu.</li>
@@ -212,7 +212,7 @@
     </section>
 
     <section>
-      <h2>Stack</h2>
+      <h2>Tecnologias</h2>
       <div class="body">
         <p class="tags">React 18 · Vite · Tailwind · styled-components · Recharts · TipTap · Node.js · Express · SQL Server · MySQL · Active Directory/LDAP · Microsoft Graph · Adobe User Management · Amazon Redshift · SNMP (net-snmp) · SSE · JWT · Nodemailer · jsPDF · PowerShell · Windows Server</p>
       </div>

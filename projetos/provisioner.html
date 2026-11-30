@@ -27,7 +27,7 @@
   <header class="article-head">
     <div class="wrap">
       <a class="back" href="../#projetos">← Todos os projetos</a>
-      <p class="kicker">Trabalho 04 · <b>em uso</b></p>
+      <p class="kicker">Projeto 04 · <b>em uso</b></p>
       <h1>Provisioner</h1>
       <p class="standfirst">Preparar um computador novo era um script .bat e uma lista de passos na cabeça de cada técnico. Virou um app: escolhe o setor, clica, e a máquina sai pronta.</p>
       <dl class="byline">
@@ -57,8 +57,8 @@
       <div class="body">
         <ul class="built">
           <li><b>Perfis por setor.</b> Lojas e escritório, com PDV, CFTV, estoque, gerência e outros. Cada perfil tem programas, tarefas e certificados, e um resumo antes de executar.</li>
-          <li><b>Catálogo inteligente.</b> Instaladores com parâmetros silenciosos, cópia local quando rodar pela rede falha, códigos de sucesso que pedem reinício e detecção de programa já instalado por caminho ou registro.</li>
-          <li><b>Domínio sem erro.</b> As OUs são lidas do AD por LDAP e mostradas numa árvore com filtro. O nome do computador é validado no AD enquanto se digita, e o app nunca sobrescreve uma conta existente.</li>
+          <li><b>Catálogo de programas.</b> Instaladores com parâmetros silenciosos, cópia local quando rodar pela rede falha, códigos de sucesso que pedem reinício e detecção de programa já instalado por caminho ou registro.</li>
+          <li><b>Ingresso no domínio.</b> As OUs são lidas do AD por LDAP e mostradas numa árvore com filtro. O nome do computador é validado no AD enquanto se digita, e o app nunca sobrescreve uma conta existente.</li>
           <li><b>Retomada após reinício.</b> Uma tarefa agendada reabre o app no próximo logon de qualquer administrador, seja qual for o idioma do Windows.</li>
           <li><b>Office com progresso real.</b> Etapas lidas do registro do Click-to-Run combinadas com os bytes gravados em disco, com velocidade, aviso de travamento e diagnóstico.</li>
           <li><b>Antivírus como SYSTEM.</b> Uma tarefa temporária roda o instalador com a conta do sistema e é removida no final.</li>
@@ -71,7 +71,7 @@
     </section>
 
     <section>
-      <h2>Como está montado</h2>
+      <h2>Arquitetura</h2>
       <div class="body">
         <figure class="fig">
           <div class="diagram" role="img" aria-label="Diagrama: a interface Electron conversa com o processo principal, que lê a configuração na rede, grava log e executa PowerShell codificado que mexe no Windows: domínio, DISM, registro e instaladores.">
@@ -90,22 +90,22 @@
               <rect class="bx" x="608" y="44" width="140" height="108" rx="6"/><text class="t" x="678" y="70" text-anchor="middle">Windows</text><text class="ts" x="678" y="92" text-anchor="middle">domínio / OU</text><text class="ts" x="678" y="110" text-anchor="middle">DISM · registro</text><text class="ts" x="678" y="128" text-anchor="middle">instaladores</text>
             </svg>
           </div>
-          <figcaption><b>Fig. 2.</b> A interface nunca executa nada sozinha: tudo passa pelo processo principal, que roda elevado.</figcaption>
+          <figcaption>A interface nunca executa nada sozinha: tudo passa pelo processo principal, que roda elevado.</figcaption>
         </figure>
       </div>
       <div class="spacer"></div>
     </section>
 
     <section>
-      <h2>As partes difíceis</h2>
+      <h2>Desafios técnicos</h2>
       <div class="body">
         <ol class="hard">
           <li>
-            <h3>O antivírus apagava meus scripts</h3>
+            <h3>Scripts removidos pelo antivírus</h3>
             <p>Os .ps1 temporários sumiam antes de rodar. Parei de gravar arquivo: os scripts vão direto para o PowerShell com <code>-EncodedCommand</code>, e parâmetros e senhas chegam por entrada padrão em JSON, nunca na linha de comando nem no disco.</p>
           </li>
           <li>
-            <h3>A OU com acento que não existia</h3>
+            <h3>OUs com acento não encontradas</h3>
             <p>A entrada padrão do PowerShell 5.1 não chegava em UTF-8, então uma OU com acento não era encontrada no AD. Corrigi a codificação nas duas pontas.</p>
           </li>
           <li>
@@ -113,11 +113,11 @@
             <p>Uma política removia do administrador um privilégio que o instalador do antivírus exige. A saída foi executar como SYSTEM por uma tarefa agendada temporária.</p>
           </li>
           <li>
-            <h3>O Office que mentia</h3>
+            <h3>Detecção incorreta do Office</h3>
             <p>O instalador com parâmetro só mostrava a ajuda e fechava, e a detecção dizia que o Office estava instalado quando não estava. Mudei a forma de executar e passei a detectar pelos produtos registrados no Click-to-Run.</p>
           </li>
           <li>
-            <h3>A unidade de rede que sumia</h3>
+            <h3>Acesso à rede no modo administrador</h3>
             <p>Rodando elevado, o app não enxerga as unidades mapeadas nem as credenciais da sessão. Passei a conectar a rede explicitamente, tratando cada código de erro com uma mensagem que o técnico entende.</p>
           </li>
         </ol>
@@ -126,7 +126,7 @@
     </section>
 
     <section>
-      <h2>O que mudou</h2>
+      <h2>Resultados</h2>
       <div class="body">
         <ul class="changed">
           <li>Máquina pronta em poucos cliques, sem roteiro decorado.</li>
@@ -138,7 +138,7 @@
     </section>
 
     <section>
-      <h2>Ficha técnica</h2>
+      <h2>Tecnologias</h2>
       <div class="body">
         <p class="tags">Electron 31 · electron-builder (NSIS e portátil) · Node.js · JavaScript · HTML/CSS · PowerShell · Active Directory · DISM</p>
       </div>

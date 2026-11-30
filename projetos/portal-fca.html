@@ -27,9 +27,9 @@
   <header class="article-head">
     <div class="wrap">
       <a class="back" href="../#projetos">← Todos os projetos</a>
-      <p class="kicker">Trabalho 02 · <b>em produção</b></p>
+      <p class="kicker">Projeto 02 · <b>em produção</b></p>
       <h1>Portal FCA</h1>
-      <p class="standfirst">Todo mês as lojas abaixo da meta explicam o que aconteceu e o que vão fazer. Isso vivia em planilha e apresentação. Transformei num sistema com histórico, responsável, prazo, projetos e IA que ajuda sem inventar.</p>
+      <p class="standfirst">Todo mês as lojas abaixo da meta explicam o que aconteceu e o que vão fazer. Isso vivia em planilha e apresentação. Transformei isso num sistema com histórico, responsáveis, prazos, projetos e um módulo de IA que sugere planos de ação.</p>
       <dl class="byline">
         <div><dt>Papel</dt><dd>Autor único, produto e código</dd></div>
         <div><dt>Quando</dt><dd>jun a nov de 2026</dd></div>
@@ -71,7 +71,7 @@
     </section>
 
     <section>
-      <h2>Como está montado</h2>
+      <h2>Arquitetura</h2>
       <div class="body">
         <figure class="fig">
           <div class="diagram" role="img" aria-label="Diagrama: lojas, regionais e RH acessam o app Next.js, que usa Prisma com SQL Server, autentica no Active Directory, lê indicadores do data warehouse, chama um provedor de IA configurável e guarda mídias num object storage.">
@@ -98,39 +98,39 @@
               <text class="lbl" x="300" y="266" text-anchor="middle">upload direto do navegador · URL pré-assinada</text>
             </svg>
           </div>
-          <figcaption><b>Fig. 2.</b> O provedor de IA é configurável: modelo local quando o dado não pode sair da rede, ou a API da Anthropic.</figcaption>
+          <figcaption>O provedor de IA é configurável: modelo local quando o dado não pode sair da rede, ou a API da Anthropic.</figcaption>
         </figure>
       </div>
       <div class="spacer"></div>
     </section>
 
     <section>
-      <h2>As partes difíceis</h2>
+      <h2>Desafios técnicos</h2>
       <div class="body">
         <ol class="hard">
           <li>
-            <h3>IA que narra, não inventa</h3>
+            <h3>IA sem números inventados</h3>
             <p>As métricas são calculadas antes pela mesma função que desenha os gráficos, e o prompt proíbe criar números. A resposta vem em JSON validado com Zod. Depois, o sistema extrai os dados que só existem naquele fato e confere se o texto cita pelo menos três deles; se não citar, gera uma vez de novo com um reforço. Sugestão fica separada das ações reais até alguém revisar, e cada geração registra o modelo usado.</p>
             <p class="tech">Ollama (padrão, dado fica na rede) ou Claude API · Zod · auditoria · liberação por chave</p>
           </li>
           <li>
-            <h3>Cada um vê só o que é seu</h3>
-            <p>Toda rota checa a permissão do recurso, e toda consulta recebe um filtro do Prisma montado pela posição da pessoa na hierarquia. Gestores enxergam os subordinados seguindo a cadeia de gestores do AD. Assim, nem um bug de tela vaza dado de outra loja.</p>
+            <h3>Permissões por hierarquia</h3>
+            <p>Toda rota checa a permissão do recurso, e toda consulta recebe um filtro do Prisma montado pela posição da pessoa na hierarquia. Gestores enxergam os subordinados seguindo a cadeia de gestores do AD. Assim, mesmo um erro na interface não expõe dados de outra loja.</p>
           </li>
           <li>
-            <h3>"Ver como" sem risco</h3>
+            <h3>Modo "ver como" somente leitura</h3>
             <p>O suporte precisa enxergar o sistema como um usuário. O modo usa um token separado, de duas horas, e todas as regras recebem a conta visualizada sem saber do modo. A proteção contra escrita fica num ponto só, no proxy, e bloqueia qualquer alteração enquanto o modo estiver ativo.</p>
           </li>
           <li>
-            <h3>Data warehouse em fração de segundo</h3>
+            <h3>Consultas ao data warehouse</h3>
             <p>Os indicadores traziam linhas diárias e levavam cerca de 11 segundos. Passei a agregar no próprio warehouse e a guardar em cache por 15 minutos; se a consulta falha, o indicador aparece como indisponível em vez de quebrar a tela.</p>
           </li>
           <li>
-            <h3>Três bancos em seis meses</h3>
+            <h3>Migração entre três bancos de dados</h3>
             <p>PostgreSQL, depois MySQL, depois SQL Server, acompanhando a infraestrutura. Enums viraram texto validado na aplicação, relações passaram a ser controladas pelo Prisma com índices explícitos, e um script levou os dados de um banco para o outro.</p>
           </li>
           <li>
-            <h3>O cabeçalho que trancou o portal</h3>
+            <h3>Portal bloqueado pelo HSTS</h3>
             <p>Um HSTS fez os navegadores exigirem HTTPS numa porta que falava HTTP, e o bloqueio ficou gravado em cada navegador. Deixei o recurso desligado por padrão e criei um modo que envia <code>max-age=0</code> para destravar quem foi afetado.</p>
           </li>
         </ol>
@@ -139,7 +139,7 @@
     </section>
 
     <section>
-      <h2>O que mudou</h2>
+      <h2>Resultados</h2>
       <div class="body">
         <ul class="changed">
           <li>A reunião mensal parte de dados, não de planilha montada na véspera.</li>
@@ -151,7 +151,7 @@
     </section>
 
     <section>
-      <h2>Ficha técnica</h2>
+      <h2>Tecnologias</h2>
       <div class="body">
         <p class="tags">Next.js 16 · React 19 · TypeScript · Tailwind 4 · Zod · Prisma 7 · SQL Server · LDAPS (ldapts) · jose/JWT · S3 · ExcelJS · Amazon Redshift · Claude API · Ollama · Windows Server · PowerShell</p>
       </div>

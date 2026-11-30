@@ -27,7 +27,7 @@
   <header class="article-head">
     <div class="wrap">
       <a class="back" href="../#projetos">← Todos os projetos</a>
-      <p class="kicker">Trabalho 03 · <b>em produção</b> · coautoria</p>
+      <p class="kicker">Projeto 03 · <b>em produção</b> · coautoria</p>
       <h1>Service Desk</h1>
       <p class="standfirst">A central de chamados que substituiu um sistema contratado. Fizemos em dupla. O atendimento por WhatsApp é quase todo meu, do bot à tela do técnico, e também fiz o login único entre os sistemas e a API de chamados automáticos.</p>
       <dl class="byline">
@@ -62,7 +62,7 @@
           <li><b>Tela do técnico.</b> Abas de novos, em atendimento e pendentes, transferência, pendência com motivo, encerramento com categoria, respostas prontas e atendimentos vinculados que compartilham o histórico.</li>
           <li><b>Conversa completa.</b> Citações nos dois sentidos, fotos, áudios e documentos, imagens com a rotação corrigida e manuais em vídeo de até 500 MB enviados como link.</li>
           <li><b>Tempo real.</b> WebSocket com presença dos técnicos, reconexão com backoff, heartbeat nos dois sentidos e renovação de token antes de reconectar.</li>
-          <li><b>SLA de verdade.</b> Primeira resposta e resolução com barras ao vivo, horário comercial configurável por dia, feriados nacionais e municipais e desconto do tempo em pendência. Conversa parada recebe dois avisos e é encerrada sozinha.</li>
+          <li><b>SLA.</b> Primeira resposta e resolução com barras ao vivo, horário comercial configurável por dia, feriados nacionais e municipais e desconto do tempo em pendência. Conversa parada recebe dois avisos e é encerrada sozinha.</li>
           <li><b>Vários números.</b> Cada número de WhatsApp com fila e fluxo próprios; a resposta sempre sai pelo número que recebeu.</li>
           <li><b>Supervisão.</b> Papel de gestor de fila, visibilidade definida pelas filas e opção de assumir um atendimento.</li>
           <li><b>App no celular.</b> Instalável, inclusive no iPhone, com notificação push, alerta sonoro e layout pensado para tela pequena.</li>
@@ -74,7 +74,7 @@
     </section>
 
     <section>
-      <h2>Como está montado</h2>
+      <h2>Arquitetura</h2>
       <div class="body">
         <figure class="fig">
           <div class="diagram" role="img" aria-label="Diagrama: WhatsApp, e-mail, portal e monitoramento chegam ao back-end Fastify, que grava no banco com um schema por área e manda eventos por WebSocket para a tela dos técnicos. Um handoff de sessão liga aos outros sistemas internos.">
@@ -97,40 +97,40 @@
               <rect class="bx" x="248" y="198" width="170" height="56" rx="6"/><text class="t" x="333" y="222" text-anchor="middle">Banco · schema por área</text><text class="ts" x="333" y="240" text-anchor="middle">Prisma · Redis</text>
             </svg>
           </div>
-          <figcaption><b>Fig. 2.</b> Em vermelho, as frentes em que trabalhei diretamente.</figcaption>
+          <figcaption>Em roxo, as partes em que trabalhei diretamente.</figcaption>
         </figure>
       </div>
       <div class="spacer"></div>
     </section>
 
     <section>
-      <h2>As partes difíceis</h2>
+      <h2>Desafios técnicos</h2>
       <div class="body">
         <ol class="hard">
           <li>
-            <h3>O "Reconectando…" que não acabava</h3>
+            <h3>Chat preso em "Reconectando"</h3>
             <p>O heartbeat ia só do navegador para o servidor, então conversa parada parecia conexão morta. E em jornadas de mais de 8 horas o token vencia e a renovação rebaixava o papel do técnico. Coloquei resposta do servidor, renovação antes de reconectar e um token de renovação com a identidade completa.</p>
           </li>
           <li>
-            <h3>O F5 que ninguém deveria dar</h3>
+            <h3>Mensagens que só apareciam com F5</h3>
             <p>Com o servidor em duas instâncias, a mensagem chegava numa e o técnico estava conectado na outra, porque eventos e conexões vivem em memória. Voltei para uma instância e fiz o deploy corrigir isso sozinho, porque o problema voltou mais de uma vez.</p>
             <p class="tech">PM2 fork × cluster · estado em memória</p>
           </li>
           <li>
-            <h3>Código velho rodando depois do deploy</h3>
+            <h3>App desatualizado depois do deploy</h3>
             <p>O app fica aberto por dias no celular dos técnicos. Passei a detectar build novo e recarregar quando a pessoa volta para a aba.</p>
           </li>
           <li>
-            <h3>Chamado que sumia da fila</h3>
+            <h3>Chamados fora da fila do chat</h3>
             <p>O WebSocket autentica pela URL, e o código que escolhe o ambiente só lia o cabeçalho. Tudo caía no ambiente padrão. Passei a ler o ambiente do token já verificado no próprio gateway.</p>
             <p class="tech">multi-tenant por schema · AsyncLocalStorage</p>
           </li>
           <li>
-            <h3>Todo mundo virou administrador</h3>
+            <h3>Permissões sobrescritas pelo AD</h3>
             <p>O papel vindo do AD sobrescrevia o do banco, e uma unidade inteira passou a ver todos os chats. O banco virou a fonte da verdade.</p>
           </li>
           <li>
-            <h3>A migração de banco que quebrou o bot</h3>
+            <h3>Bot com erro após a migração de banco</h3>
             <p>SQL escrito para MySQL e campos JSON que viraram texto no SQL Server quebravam o fluxo. Troquei o SQL cru pelo Prisma e criei funções para ler e gravar esses campos.</p>
           </li>
         </ol>
@@ -139,7 +139,7 @@
     </section>
 
     <section>
-      <h2>O que mudou</h2>
+      <h2>Resultados</h2>
       <div class="body">
         <ul class="changed">
           <li>WhatsApp de suporte saiu do celular pessoal e entrou na fila, com histórico e tempo medido.</li>
@@ -152,7 +152,7 @@
     </section>
 
     <section>
-      <h2>Ficha técnica</h2>
+      <h2>Tecnologias</h2>
       <div class="body">
         <p class="tags">TypeScript · Fastify · Prisma · PostgreSQL / SQL Server · Redis · WebSocket · Web Push · Next.js 15 · React 19 · TanStack Query · Zustand · shadcn/ui · WhatsApp Business Cloud API · IMAP/SMTP · LDAP · PDFKit · Nginx · PM2</p>
       </div>
