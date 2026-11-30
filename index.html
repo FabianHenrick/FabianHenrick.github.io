@@ -129,12 +129,12 @@
         <div class="pillar card">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></div>
           <h3>Inteligência artificial aplicada</h3>
-          <p>Modelos de linguagem no processo de desenvolvimento e em funcionalidades de produto, com revisão humana obrigatória.</p>
+          <p>IA como acelerador do desenvolvimento e como funcionalidade de produto, sob validação automatizada e revisão humana.</p>
           <ul>
-            <li>Desenvolvimento assistido com Claude Code e MCP</li>
+            <li>Agentes de código (Claude Code, MCP) com revisão em diff</li>
             <li>Claude API e modelos locais via Ollama</li>
             <li>Saída estruturada com validação de esquema (Zod)</li>
-            <li>Controle de respostas genéricas e trilha de auditoria</li>
+            <li>Human-in-the-loop, auditoria e conformidade com a LGPD</li>
           </ul>
         </div>
         <div class="pillar card">
@@ -229,35 +229,35 @@
       <div class="head">
         <span class="eyebrow">Inteligência artificial</span>
         <h2>Uso de <span class="grad">IA</span> no desenvolvimento e em produto</h2>
-        <p>Desenvolvimento assistido por agente de código e integração de modelos de linguagem em funcionalidades de produção, com validação automatizada e revisão humana.</p>
+        <p>A IA é utilizada como acelerador sob controle de arquitetura, contexto e validação. O domínio do problema, a revisão de código e as decisões técnicas permanecem sob responsabilidade do desenvolvedor.</p>
       </div>
       <div class="ai">
         <div class="card">
           <span class="lbl">Desenvolvimento</span>
-          <h3>Desenvolvimento assistido com Claude Code</h3>
-          <p>O agente atua na implementação; a definição de contexto, a revisão e as decisões técnicas permanecem sob minha responsabilidade.</p>
+          <h3>Fluxo de trabalho com agentes de código</h3>
+          <p>Uso do Claude Code (CLI) e de integrações via MCP em tarefas de implementação, refatoração e depuração.</p>
           <ol class="steps">
-            <li><b>Contexto:</b> especificação do problema, das regras de negócio e das restrições do ambiente antes da implementação.</li>
-            <li><b>Diagnóstico:</b> investigação baseada em evidências, como logs, consultas somente leitura e comportamento em produção.</li>
-            <li><b>Revisão:</b> análise de cada alteração e validação funcional antes da publicação.</li>
-            <li><b>Rastreabilidade:</b> causa raiz e decisões registradas em commits e comentários de código.</li>
+            <li><b>Especificação:</b> escopo, versões, arquitetura existente, convenções e regras de negócio definidos antes da geração de código, com a implementação dividida em etapas verificáveis.</li>
+            <li><b>Instruções do repositório:</b> decisões de arquitetura e convenções documentadas em arquivos de instruções (CLAUDE.md e AGENTS.md) para orientar o agente de forma consistente.</li>
+            <li><b>Supervisão:</b> tarefas multiarquivo delegadas ao agente com revisão em diff e validação em ambiente de desenvolvimento antes do deploy.</li>
+            <li><b>Depuração:</b> hipóteses levantadas com apoio do modelo e confirmadas em logs, consultas somente leitura e comportamento real em produção.</li>
           </ol>
         </div>
         <div class="card">
           <span class="lbl">Produto</span>
-          <h3>IA generativa no Portal FCA</h3>
+          <h3>LLM em produção no Portal FCA</h3>
           <p>Geração de sugestões de planos de ação 5W2H e de resumos executivos para cada fato registrado.</p>
           <ol class="steps">
-            <li><b>Métricas:</b> valores calculados pela aplicação, pela mesma função que alimenta os gráficos; o modelo apenas redige o texto.</li>
-            <li><b>Validação:</b> saída em JSON validada por esquema Zod, com tratamento de erro quando a resposta é inválida.</li>
-            <li><b>Qualidade:</b> verificação de referência aos dados do fato, com nova geração quando o texto é genérico.</li>
-            <li><b>Governança:</b> sugestões isoladas até a aprovação humana e registro de cada geração em auditoria.</li>
+            <li><b>Saída estruturada:</b> resposta em JSON validada por esquema Zod, com tratamento de erro quando o formato é inválido.</li>
+            <li><b>Dados calculados pela aplicação:</b> métricas produzidas pela mesma função que alimenta os gráficos; o modelo apenas redige o texto e é instruído a não criar números.</li>
+            <li><b>Controle de qualidade:</b> verificação de ancoragem nos dados do fato, com nova geração quando o texto é genérico.</li>
+            <li><b>Human-in-the-loop:</b> sugestões isoladas das ações até a aprovação de um usuário, com registro do modelo utilizado em cada geração.</li>
           </ol>
         </div>
         <div class="card wide">
-          <div><b>Execução local por padrão</b><span>Llama 3.1 via Ollama em servidor interno, sem envio de dados de RH e vendas a serviços externos.</span></div>
-          <div><b>Provedor configurável</b><span>Alternância entre modelo local e Claude API por configuração, com registro do modelo utilizado.</span></div>
-          <div><b>Liberação controlada</b><span>Funcionalidade restrita a administradores até a liberação geral nas configurações.</span></div>
+          <div><b>Validação de código</b><span>Revisão de cada alteração quanto a casos de borda, concorrência e aderência ao domínio, com lint e testes automatizados (Playwright) quando aplicável.</span></div>
+          <div><b>Dados sensíveis e LGPD</b><span>Execução local (Llama 3.1 via Ollama) por padrão para dados de RH e vendas, com provedor alternável para Claude API por configuração.</span></div>
+          <div><b>Custo, latência e liberação</b><span>Timeouts específicos por provedor (5 minutos local, 90 segundos via API) e liberação gradual por feature flag.</span></div>
         </div>
       </div>
     </div>
