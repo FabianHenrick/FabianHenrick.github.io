@@ -262,3 +262,15 @@
     go(0);
   });
 })();
+
+// Copiar para a área de transferência
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const el = document.querySelector(btn.dataset.copy);
+    if (!el) return;
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(el.textContent.trim()); btn.textContent = "Copiado"; }
+    catch { btn.textContent = "Selecione e copie"; }
+    setTimeout(() => { btn.textContent = label; }, 1800);
+  });
+});
