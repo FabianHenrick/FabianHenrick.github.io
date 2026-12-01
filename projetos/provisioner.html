@@ -49,7 +49,7 @@
     </section>
     <section>
       <h2>Arquitetura</h2>
-      <div class="body"><figure class="fig"><div class="diagram" role="img" aria-label="Diagrama: a interface Electron conversa com o processo principal, que lê a configuração na rede, grava log e executa PowerShell codificado que mexe no Windows: domínio, DISM, registro e instaladores.">
+      <div class="body"><figure class="fig"><div class="diagram" role="img" aria-label="Diagrama: a interface Electron se comunica por IPC com o processo principal, que lê a configuração centralizada na rede, registra logs e executa comandos PowerShell codificados para ingresso em domínio, DISM, registro do Windows e instaladores.">
             <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
               <rect class="bx" x="16" y="70" width="150" height="56" rx="6"/><text class="t" x="91" y="95" text-anchor="middle">Interface</text><text class="ts" x="91" y="112" text-anchor="middle">Electron renderer</text>
